@@ -1,7 +1,6 @@
 # Bitou Pitou 
 
 ## Abstract 
-<a href="#heading-ids">Heading IDs</a>
 
 Phosphorus is an atomic element present in different forms in all living organisms. Thus phosphore can be used in many different ways according to the type and the application of it. Unfortunately, today's synthesis of polyphosphate is really polluting. However, phosphorus is part of a biogeological cycle in which every organism is able to accumulate it and transform it into polyphosphate. Therefore, it seems interesting and relevant to look at the issue of bio synthesis by using microorganisms. 
 This article deals with the comparison of the polyphosphate synthesis by two yeasts : Saccharomyces cerevisiae and Candida humicola, according to different growing conditions. The goal is to analyze the different steps of the phosphate life in those yeasts, going through accumulation of the medium phosphate, synthesis of polyphosphate and the potential use of it. 
