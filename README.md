@@ -1,4 +1,3 @@
-![phosphore](https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png)
 # Bitou Pitou 
 
 ## Abstract 
