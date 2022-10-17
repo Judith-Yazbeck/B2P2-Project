@@ -1,4 +1,3 @@
-![S.cerevisiae](https://scopeblog.stanford.edu/wp-content/uploads/2020/04/Scope-Prion-Jarosz-research-Yeast.jpg)
 # Bitou Pitou 
 
 ## Abstract 
@@ -15,6 +14,8 @@ Commercial phosphates in use today are currently a fossil resource, extracted fr
 However, phosphorus is part of a biogeological cycle, in which life plays a major role. All living organisms are able to extract, use, and accumulate phosphate.¹ Microorganisms are particularly interesting in that matter, as their growing conditions and characteristics are known and controlled. Moreover, some of them are efficient in extracting impure inorganic phosphorus from their medium and accumulating it as polyphosphates.² This contrasts with chemical polyphosphate synthesis methods, which rely on pure Pi.³ Furthermore, microorganisms used for polyphosphate accumulation could potentially be recycled from different processes, such as food production chains.
 
 The aim of this study is to test, elaborate and improve a sustainable biosynthesis protocol of polyphosphates using yeast. For this study, two microorganisms were used: Saccharomyces cerevisiae, and Candida humicola. These two species are not only already used on a large industrial scale, they also have interesting properties for this process. They are both Generally Recognized As Safe organisms (GRAS), easy to provide, and have already been used for experimental polyP synthesis. Our goal is to conduct an experiment which studies and compares the accumulation and  synthesis conditions of polyP in both S.Cerevisiae and C.Humicola.
+
+![S.cerevisiae](https://scopeblog.stanford.edu/wp-content/uploads/2020/04/Scope-Prion-Jarosz-research-Yeast.jpg)
 
  Firstly,  synthesis of polyP will be analyzed in growing yeast cells. We will study in which conditions their intake and accumulation of phosphate is maximized. We’ll then test and apply detection tools to evaluate the presence and the type of polyP obtained. The efficiency of the process will then be evaluated by biochemical quantification methods, such as spectroscopy and photometric quantification.
 Secondly, the potential uses in different fields will be discussed. Based on that discussion, extraction will or won’t be considered (as an example, for applications in agriculture, extraction might not be necessary, as yeast cells might have other useful and nutritional components).
