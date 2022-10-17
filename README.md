@@ -7,6 +7,10 @@ This article deals with the comparison of the polyphosphate synthesis by two yea
 
 ![phosphore](https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png)
 
+
+<a href="https://www.bing.com/search?q=phosphate+composition&qs=n&form=QBRE&sp=-1&pq=phosphate+composition&sc=10-21&sk=&cvid=C785BA662F1B4759BA44B70D3A535E95&ghsh=0&ghacc=0&ghpl=">phosphate composition</a>
+
+
 ## Introduction 
 
 Phosphorus is an essential constituent of living cells. Amongst its key molecules, polyphosphates are widely used in today’s human activities; they’re mainly exploited as fertilizers for agriculture, but they are also of great use as food additives, biomedical components, and even flame retardants.
