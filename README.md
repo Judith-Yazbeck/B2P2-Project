@@ -5,7 +5,8 @@
 Phosphorus is an atomic element present in different forms in all living organisms. Thus phosphore can be used in many different ways according to the type and the application of it. Unfortunately, today's synthesis of polyphosphate is really polluting. However, phosphorus is part of a biogeological cycle in which every organism is able to accumulate it and transform it into polyphosphate. Therefore, it seems interesting and relevant to look at the issue of bio synthesis by using microorganisms. 
 This article deals with the comparison of the polyphosphate synthesis by two yeasts : Saccharomyces cerevisiae and Candida humicola, according to different growing conditions. The goal is to analyze the different steps of the phosphate life in those yeasts, going through accumulation of the medium phosphate, synthesis of polyphosphate and the potential use of it. 
 
-![phosphore](https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png)
+
+<img src="https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png" width="100" height="100">
 
 
 <a href="https://www.bing.com/search?q=phosphate+composition&qs=n&form=QBRE&sp=-1&pq=phosphate+composition&sc=10-21&sk=&cvid=C785BA662F1B4759BA44B70D3A535E95&ghsh=0&ghacc=0&ghpl=">phosphate composition</a>
