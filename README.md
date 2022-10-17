@@ -17,3 +17,4 @@ The aim of this study is to test, elaborate and improve a sustainable biosynthes
 Secondly, the potential uses in different fields will be discussed. Based on that discussion, extraction will or won’t be considered (as an example, for applications in agriculture, extraction might not be necessary, as yeast cells might have other useful and nutritional components).
 
 Lastly and to the team’s best knowledge, there are no reports on the biosynthesis of polyP using phosphate waste, such as Pi polluted water. Our choice of application will define the type of waste that could be treated, and we will attempt to implement our protocol in a waste-treatment perspective. The prospect of biosynthesized polyphosphate derived from environmental waste could open to even more sustainable phosphate bioproduction methods
+etedffeezs
