@@ -1,0 +1,45 @@
+
+- glass phosphate is NOT the best for medium: Kh2PO4 or NaPO4 are way better
+
+- volume of culture: - aeration of the medium is key: it is obtained by shaking the solution
+	- if we want biomass (50-100mL per yeast/ culture condition)
+
+- Used to work with fungis: P is between 1 and 4 mM
+
+- NMR allows us to have a "pic" of polyphosphate
+
+- 9mM is a lot to follow the concentration of P in the medium by colorimetric assay
+it is VERY important to follow the concentration
+for starvation the yeast (the concentration has to be LESS than 10 microM)
+
+- Pho84 and Pho89 transporters are key: they exist only during the starvation
+
+- Pi cytiolasmic equilibriuù
+Pr Andreas Mayer, Université de Lausanne
+
+- we can compare 
+- we can control the Na concentration as well (in order to test the effect of the pH)
+
+
+Protocol/Vagabov paper:
+- Pho84 and then PT2 for fungis, which are very different: Pho84 is activated by starvation, but PT2 is always here
+
+- Assay very fast the Pi, and then mineralize the fraction. And then dose with polyphosphate (excellent yield)
+
+- During the polyP overplus, you will enhance the synthesis of long polyP
+
+- Harvest the cells and keep them
+
+- To look at the granules; fixate the cells in ethanol at 95%, put them in the fridge (4°c), rinse for 10 mins in water,
+incubate for 20 mins, ph=4.4, 0.05% of toluidine blue O, rinsing the samples twice for one minute with 1% HCl.
+
+- Two phases: growing conditions and culture, and then analysis
+
+- Faire des milieux synthétiques / know exactly what there is in the medium
+- Pay attention to the ingredients of everything we add
+- Pay attention to the biotine - it must be fresh
+- 3 to 6 replicates per medium/growth condition - the standard deviation is equal to the confidence interval
+	- six independent culture if possible, otherwise it's TECHNICAL replicates (biological replicates, and then inside technical replicates)
+	- 50 mL of medium or 20mL
+
+- we can send the protocol to her
