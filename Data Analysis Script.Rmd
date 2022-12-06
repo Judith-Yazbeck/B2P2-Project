@@ -3,6 +3,13 @@ title: "B2P2 Data Analysis"
 output: html_document
 date: "2022-12-06"
 ---
+## Data design:
+1) Building our standard curve
+2) Importing the absorbance quantifying data table and translating it to a polyP concentration table.
+3) Build a means table(s) = calculate means per conditions and eventually species
+4) Draw graphs (with error bars) according to the interesting comparison 
+
+5) 
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
@@ -10,7 +17,6 @@ knitr::opts_chunk$set(echo = TRUE)
 
 ```{r import data}
 setwd("~/GitHub/B2P2-Project")
-Absorbance 
 ```
 
 
