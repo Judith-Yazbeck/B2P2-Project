@@ -9,18 +9,19 @@ date: "2022-12-06"
 3) Build a means table(s) = calculate means per conditions and eventually species
 4) Draw graphs (with error bars) according to the interesting comparison 
 
-5) 
+5) Do an AFC according to medium solutions? 
+
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-```{r import data}
+```{r set working directory}
 setwd("~/GitHub/B2P2-Project")
 ```
 
 
-```{r cars}
+```{r importing the standard curve data}
 summary(cars)
 ```
 
