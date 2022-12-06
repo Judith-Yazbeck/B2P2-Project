@@ -14,6 +14,8 @@ date: "2022-12-06"
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+library(dplyr)
+library(tidyverse)
 ```
 
 ```{r set working directory}
@@ -31,8 +33,7 @@ summary(data_curve)
 ```
 
 ```{r building mean standard curve}
-data_curve %>%
-  
+mutate(data_curve, mean_col = rowMeans(select(absorption_1,absorption_2,absorption_3), na.rm = TRUE))
   
 ```
 
