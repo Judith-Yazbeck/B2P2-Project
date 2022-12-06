@@ -31,7 +31,8 @@ summary(data_curve)
 ```
 
 ```{r building standard curve}
-
+data_curve %>%
+  
 ```
 
 ## Including Plots
