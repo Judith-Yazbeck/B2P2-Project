@@ -30,8 +30,9 @@ str(data_curve)
 summary(data_curve)
 ```
 
-```{r building standard curve}
+```{r building mean standard curve}
 data_curve %>%
+  
   
 ```
 
