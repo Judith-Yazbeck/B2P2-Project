@@ -23,7 +23,7 @@ setwd("~/GitHub/B2P2-Project")
 #1) Building standard quantification curve
 
 ```{r importing standard curve data}
-data_curve <- read.table("data_curve.csv", header=TRUE, dec= ",", sep =";")
+data_curve <- read.table("data_curve.csv", header=TRUE, dec= ".", sep =",")
 data_curve
 head(data_curve)
 str(data_curve)
