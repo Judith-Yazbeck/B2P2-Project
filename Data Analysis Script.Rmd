@@ -32,13 +32,25 @@ str(data_curve)
 summary(data_curve)
 ```
 
-```{r building mean standard curve}
+```{r building mean standard curve - with concentration}
 plot(data_curve$C_puit,data_curve$abs_mean,main = 'Standard polyP quantification curve')
 plot(data_curve$C_puit,data_curve$abs_mean, main = 'Standard polyP quantification curve')
+
 abline(lm(data_curve$abs_mean ~ data_curve$C_puit)$coefficients, col="red",lwd=2)
+reg1 <- lm(data_curve$abs_mean ~ data_curve$C_puit, data = data_curve)
+summary(reg1)
+coef(reg1)
 
 ```
 
+```{r building mean standard curve - with mass}
+plot(data_curve$PolyP_mass,data_curve$abs_mean, main = 'Standard polyP quantification curve')
+
+abline(lm(data_curve$abs_mean ~ data_curve$PolyP_mass)$coefficients, col="red",lwd=2)
+reg1 <- lm(data_curve$abs_mean ~ data_curve$PolyP_mass, data = data_curve)
+summary(reg1)
+coef(reg1)
+```
 ## Including Plots
 
 You can also embed plots, for example:
