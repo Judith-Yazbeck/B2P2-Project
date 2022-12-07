@@ -34,7 +34,7 @@ summary(data_curve)
 
 ```{r building mean standard curve - with concentration}
 plot(data_curve$C_puit,data_curve$abs_mean,main = 'Standard polyP quantification curve')
-plot(data_curve$C_puit,data_curve$abs_mean, main = 'Standard polyP quantification curve')
+plot(data_curve$C_puit,data_curve$abs_mean, main = 'Standard polyP quantification curve', xlab="Glass phosphate concentration", ylab="Y axis title")
 
 abline(lm(data_curve$abs_mean ~ data_curve$C_puit)$coefficients, col="red",lwd=2)
 reg1 <- lm(data_curve$abs_mean ~ data_curve$C_puit, data = data_curve)
@@ -46,7 +46,7 @@ coef(reg1)
 ```{r building mean standard curve - adjusted without the last point}
 data_curve2 <- data_curve[-11,] #removing the 11th point for better scale / visualizing
 data_curve2
-plot(data_curve2$C_puit,data_curve2$abs_mean, main = 'Standard polyP quantification curve')
+plot(data_curve2$C_puit,data_curve2$abs_mean, main = 'Standard polyP quantification curve', xlab="Polyphosphate concentration (μg/μL)", ylab="Absorbance at 630 nm")
 
 
 reg1 <- lm(data_curve2$abs_mean ~ data_curve2$C_puit, data = data_curve)
@@ -54,6 +54,7 @@ abline(lm(data_curve2$abs_mean ~ data_curve2$C_puit)$coefficients, col="red",lwd
 summary(reg1)
 coef(reg1)
 residuals(reg1)
+legend("topright", legend =paste("R²=",summary(reg1)$r.squared,"y=",summary(reg1)$))
 ```
 
 ## Including Plots
