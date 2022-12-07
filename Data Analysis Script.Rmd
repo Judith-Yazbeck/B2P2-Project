@@ -43,15 +43,16 @@ coef(reg1)
 
 ```
 
-```{r building mean standard curve - with mass}
-data_curve2 <- data_curve[-11,]
+```{r building mean standard curve - adjusted without the last point}
+data_curve2 <- data_curve[-11,] #removing the 11th point for better scale / visualizing
 data_curve2
-plot(data_curve2$PolyP_mass,data_curve2$abs_mean, main = 'Standard polyP quantification curve')
+plot(data_curve2$C_puit,data_curve2$abs_mean, main = 'Standard polyP quantification curve')
 
-reg1 <- lm(data_curve2$abs_mean ~ data_curve2$PolyP_mass, data = data_curve)
-abline(lm(data_curve2$abs_mean ~ data_curve2$PolyP_mass)$coefficients, col="red",lwd=2)
+reg1 <- lm(data_curve2$abs_mean ~ data_curve2$C_puit, data = data_curve)
+abline(lm(data_curve2$abs_mean ~ data_curve2$C_puit)$coefficients, col="red",lwd=2)
 summary(reg1)
 coef(reg1)
+residuals(reg1)
 ```
 
 ## Including Plots
