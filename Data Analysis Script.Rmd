@@ -33,8 +33,8 @@ summary(data_curve)
 ```
 
 ```{r building mean standard curve}
+plot(data_curve$C_puit,data_curve$abs_mean,type="p")
 
-  
 ```
 
 ## Including Plots
