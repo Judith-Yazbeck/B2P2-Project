@@ -56,6 +56,7 @@ coef(reg1)
 residuals(reg1)
 legend("topright", legend =paste("R²=",summary(reg1)$r.squared))
 legend("bottomleft", legend =paste("y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
+
 ```
 
 ## Including Plots
