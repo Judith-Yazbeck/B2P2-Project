@@ -48,6 +48,7 @@ data_curve2 <- data_curve[-11,] #removing the 11th point for better scale / visu
 data_curve2
 plot(data_curve2$C_puit,data_curve2$abs_mean, main = 'Standard polyP quantification curve')
 
+
 reg1 <- lm(data_curve2$abs_mean ~ data_curve2$C_puit, data = data_curve)
 abline(lm(data_curve2$abs_mean ~ data_curve2$C_puit)$coefficients, col="red",lwd=2)
 summary(reg1)
