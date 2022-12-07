@@ -48,8 +48,8 @@ data_curve2 <- data_curve[-11,]
 data_curve2
 plot(data_curve2$PolyP_mass,data_curve2$abs_mean, main = 'Standard polyP quantification curve')
 
-abline(lm(data_curve2$abs_mean ~ data_curve2$PolyP_mass)$coefficients, col="red",lwd=2)
 reg1 <- lm(data_curve2$abs_mean ~ data_curve2$PolyP_mass, data = data_curve)
+abline(lm(data_curve2$abs_mean ~ data_curve2$PolyP_mass)$coefficients, col="red",lwd=2)
 summary(reg1)
 coef(reg1)
 ```
