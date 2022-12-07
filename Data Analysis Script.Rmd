@@ -70,7 +70,11 @@ str(data_quantification)
 summary(data_quantification)
 ```
 
-```{r }
+```{r conversion to concentration}
+
+```
+
+```{r calculating means by condition}
 
 ```
 
