@@ -54,7 +54,8 @@ abline(lm(data_curve2$abs_mean ~ data_curve2$C_puit)$coefficients, col="red",lwd
 summary(reg1)
 coef(reg1)
 residuals(reg1)
-legend("topright", legend =paste("R²=",summary(reg1)$r.squared,"y=",summary(reg1)$))
+legend("topright", legend =paste("R²=",summary(reg1)$r.squared,"/ y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
+legend("bottomleft", legend =paste("y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
 ```
 
 ## Including Plots
