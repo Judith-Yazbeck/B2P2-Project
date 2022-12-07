@@ -59,6 +59,17 @@ legend("bottomleft", legend =paste("y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
 
 ```
 
+
+#2) Quantifying - Converting the absorbance data to concentrations using the standard curve
+
+```{r importing quantification data}
+data_quantification <- read.table("data_quantification.csv", header=TRUE, dec= ".", sep =",")
+data_quantification
+head(data_quantification)
+str(data_quantification)
+summary(data_quantification)
+```
+
 ## Including Plots
 
 You can also embed plots, for example:
