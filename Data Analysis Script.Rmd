@@ -16,6 +16,9 @@ date: "2022-12-06"
 knitr::opts_chunk$set(echo = TRUE)
 library(dplyr)
 library(tidyverse)
+library(rstatix)
+library(ggplot2)
+library(ggpubr)
 
 ```
 
@@ -102,7 +105,8 @@ ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=p
 ```{r calculating means by condition}
 data_quantification_converted$id_class <- if_else(data_quantification_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
               if_else(data_quantification_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
-              "C3"))
+              if_else(data_quantification_converted$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
+                      "C4")))
 
 data_quantification_converted <-
 data_quantification_converted %>%
@@ -114,13 +118,28 @@ data_quantification_converted %>%
 ##creating the plots
 
 #ptest:
+
 data_quantification_converted$id_class <- as.factor(data_quantification_converted$id_class)
 ptest <- data_quantification_converted %>%
-  dplyr::summarise(p.value = kruskal.test(results ~ id_class)$p.value)
+  kruskal_test(data_quantification_converted$results ~ data_quantification_converted$id_class)
 ptest
+
+##creating boxplot
+box <- ggplot(data_quantification_converted, aes(x=id_class, y=results, fill=id_class))+
+  geom_boxplot()+
+  theme_bw()
+box + stat_compare_means(method = "kruskal.test")
+
+box
 
 ```
 
+```{r building plots accordingly}
+box2 <- ggboxplot(data_quantification_converted, x = "id_class", y = "results",
+                  color = "id_class")
+box2 + stat_compare_means(method = "kruskal.test")
+
+```
 
 ## Including Plots
 
