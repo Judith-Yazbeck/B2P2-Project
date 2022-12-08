@@ -16,6 +16,7 @@ date: "2022-12-06"
 knitr::opts_chunk$set(echo = TRUE)
 library(dplyr)
 library(tidyverse)
+
 ```
 
 ```{r set working directory}
@@ -63,20 +64,63 @@ legend("bottomleft", legend =paste("y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
 #2) Quantifying - Converting the absorbance data to concentrations using the standard curve
 
 ```{r importing quantification data}
-data_quantification <- read.table("data_quantification.csv", header=TRUE, dec= ".", sep =",")
+
+
+
+data_quantification <- read.table("data_quantification_CH.csv", header=TRUE, dec= ".", sep =",")
 data_quantification
 head(data_quantification)
 str(data_quantification)
 summary(data_quantification)
+
+
 ```
 
 ```{r conversion to concentration}
 
+A_to_concentration <- function(x) {
+  x <- (x / -107.7254111 ) - 0.7638864
+  return(x)
+}
+
+data_quantification_converted <- data_quantification
+data_quantification_converted$results <- A_to_concentration(data_quantification$A)
+
+
+"A = data_quantification$A
+polyp_concentration = (A / -107.7254111 ) - 0.7638864
+data_quantification_converted$results <- 
+
+data_quantification_converted <- data.frame(A,polyp_concentration)
+ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=paste(round(x, 2), round(y, 2), sep=", "))"
+
+
 ```
+
+
 
 ```{r calculating means by condition}
+data_quantification_converted$id_class <- if_else(data_quantification_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
+              if_else(data_quantification_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
+              "C3"))
+
+data_quantification_converted <-
+data_quantification_converted %>%
+  group_by(id_class) %>%
+  mutate(mean = mean(results))
+
+"aggregate(data_quantification_converted$results, list(data_quantification_converted$id_class), FUN = mean)"
+
+##creating the plots
+
+#ptest:
+data_quantification_converted$id_class <- as.factor(data_quantification_converted$id_class)
+ptest <- data_quantification_converted %>%
+  dplyr::summarise(p.value = kruskal.test(results ~ id_class)$p.value)
+ptest
 
 ```
+
 
 ## Including Plots
 
