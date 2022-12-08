@@ -124,15 +124,22 @@ ptest <- data_quantification_converted %>%
   kruskal_test(data_quantification_converted$results ~ data_quantification_converted$id_class)
 ptest
 
+show_n <- data_quantification_converted %>% 
+  group_by(id_class) %>% mutate(n = n()) %>% 
+  mutate(label = paste0(id_class,'\nN = ',n))
+
 ##creating boxplot
-box <- ggplot(data_quantification_converted, aes(x=id_class, y=results, fill=id_class))+
+box <- ggplot(show_n, aes(x=factor(label), y=results, fill=id_class))+
   geom_boxplot()+
-  theme_bw()
-box + stat_compare_means(method = "kruskal.test")
+  theme_bw()+
+  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "titre") +
+  stat_compare_means(method = "kruskal.test")
 
 box
 
 ```
+
+
 
 ```{r building plots accordingly}
 box2 <- ggboxplot(data_quantification_converted, x = "id_class", y = "results",
