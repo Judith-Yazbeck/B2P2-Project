@@ -14,11 +14,13 @@ date: "2022-12-06"
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
+library(plyr)
 library(dplyr)
 library(tidyverse)
 library(rstatix)
 library(ggplot2)
 library(ggpubr)
+
 
 ```
 
@@ -145,6 +147,37 @@ box
 box2 <- ggboxplot(data_quantification_converted, x = "id_class", y = "results",
                   color = "id_class")
 box2 + stat_compare_means(method = "kruskal.test")
+
+```
+
+```{r conditions et species}
+data_species <- read.csv("~/GitHub/B2P2-Project/data_quantification_specie.csv")
+
+data_species$id_class <- if_else(data_species$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
+              if_else(data_species$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
+              if_else(data_species$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
+                      "C4")))
+
+data_species_converted <- data_species
+data_species_converted$results <- A_to_concentration(data_species$A)
+
+data_species_converted$id_class <- as.factor(data_species_converted$id_class)
+ptest <- data_species_converted %>% dplyr::group_by(species) %>% dplyr::summarise(p.value = kruskal.test(results~id_class)$p.value)
+
+ptest$pvalue2 <- ifelse(ptest$p.value <= 0.10 & ptest$p.value > 0.05, "*",
+                        ifelse(ptest$p.value <= 0.05 & ptest$p.value > 0.01, "**",
+                               ifelse(ptest$p.value <= 0.01, "***","")))
+
+ptest <- ptest[,-2]
+
+#calculating sample size
+
+data_species_converted <- ddply(data_species_converted,.(id_class, species), transform, N=length(id_class))
+
+data_species_converted$label <- paste0(data_species_converted$id_class,"\n","(n=",data_species_converted$N, ")")
+
+box3 <- ggplot(data_species_converted, aes(x= label, y = results, fill = species)+
+                 facet_wrap())
 
 ```
 
