@@ -14,18 +14,19 @@ date: "2022-12-06"
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
-library(plyr)
+
+```
+
+```{r set working directory}
+setwd("~/GitHub/B2P2_Project")
+library(scales)
 library(dplyr)
 library(tidyverse)
 library(rstatix)
 library(ggplot2)
 library(ggpubr)
+##library(plyr)
 
-
-```
-
-```{r set working directory}
-setwd("~/GitHub/B2P2-Project")
 ```
 
 #1) Building standard quantification curve
@@ -92,16 +93,16 @@ data_quantification_converted <- data_quantification
 data_quantification_converted$results <- A_to_concentration(data_quantification$A)
 
 
-"A = data_quantification$A
-polyp_concentration = (A / -107.7254111 ) - 0.7638864
-data_quantification_converted$results <- 
 
-data_quantification_converted <- data.frame(A,polyp_concentration)
-ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=paste(round(x, 2), round(y, 2), sep=", "))"
 
 
 ```
+"##A = data_quantification$A
+polyp_concentration = (A / -107.7254111 ) - 0.7638864
+data_quantification_converted$results <-
 
+data_quantification_converted <- data.frame(A,polyp_concentration)
+ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=paste(round(x, 2), round(y, 2), sep=" "))"
 
 
 ```{r calculating means by condition}
@@ -151,7 +152,7 @@ box2 + stat_compare_means(method = "kruskal.test")
 ```
 
 ```{r conditions et species}
-data_species <- read.csv("~/GitHub/B2P2-Project/data_quantification_specie.csv")
+data_species <- read.csv("~/GitHub/B2P2_Project/data_quantification_specie.csv")
 
 data_species$id_class <- if_else(data_species$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
               if_else(data_species$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
@@ -177,7 +178,8 @@ data_species_converted <- ddply(data_species_converted,.(id_class, species), tra
 data_species_converted$label <- paste0(data_species_converted$id_class,"\n","(n=",data_species_converted$N, ")")
 
 box3 <- ggplot(data_species_converted, aes(x= label, y = results, fill = species)+
-                 facet_wrap())
+                 facet_wrap(.~ species)+
+                 geom_boxplot())
 
 ```
 
