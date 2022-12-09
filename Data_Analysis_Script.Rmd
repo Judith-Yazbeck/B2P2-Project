@@ -72,8 +72,6 @@ legend("bottomleft", legend =paste("y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
 
 ```{r importing quantification data}
 
-
-
 data_quantification <- read.table("data_quantification_CH.csv", header=TRUE, dec= ".", sep =",")
 data_quantification
 head(data_quantification)
@@ -83,18 +81,17 @@ summary(data_quantification)
 
 ```
 
-```{r conversion to concentration}
+```{r conversion to concentration - creating a conversion function using the standard curve}
 
 A_to_concentration <- function(x) {
-  x <- (x / -107.7254111 ) - 0.7638864
+  x <- (x - coef(reg1)[1] ) / coef(reg1)[2] 
   return(x)
 }
 
-data_quantification_converted <- data_quantification
-data_quantification_converted$results <- A_to_concentration(data_quantification$A)
+data_quantification_converted <- data_quantification 
+data_quantification_converted$results <- A_to_concentration(data_quantification$A)  
 
-
-
+#data_quantification_converted is the data frame with the polyP concentrations converted from the absorbance
 
 
 ```
