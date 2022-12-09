@@ -90,7 +90,7 @@ A_to_concentration <- function(x) {
 }
 
 data_quantification_converted <- data_quantification 
-data_quantification_converted$results <- A_to_concentration(data_quantification$A)  
+data_quantification_converted$polyP_concentration <- A_to_concentration(data_quantification$A)  
 
 #data_quantification_converted is the data frame with the polyP concentrations converted from the absorbance
 
@@ -98,7 +98,7 @@ data_quantification_converted$results <- A_to_concentration(data_quantification$
 ```
 "##A = data_quantification$A
 polyp_concentration = (A / -107.7254111 ) - 0.7638864
-data_quantification_converted$results <-
+data_quantification_converted$polyP_concentration <-
 
 data_quantification_converted <- data.frame(A,polyp_concentration)
 ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=paste(round(x, 2), round(y, 2), sep=" "))"
@@ -118,9 +118,9 @@ data_quantification_converted$id_class <- if_else(data_quantification_converted$
 data_quantification_converted <-
 data_quantification_converted %>%
   group_by(id_class) %>%
-  mutate(mean = mean(results))
+  mutate(mean = mean(polyP_concentration))
 
-"aggregate(data_quantification_converted$results, list(data_quantification_converted$id_class), FUN = mean)"
+"aggregate(data_quantification_converted$polyP_concentration, list(data_quantification_converted$id_class), FUN = mean)"
 
 ##creating the plots
 
@@ -128,15 +128,15 @@ data_quantification_converted %>%
 
 data_quantification_converted$id_class <- as.factor(data_quantification_converted$id_class)
 ptest <- data_quantification_converted %>%
-  kruskal_test(data_quantification_converted$results ~ data_quantification_converted$id_class)
+  kruskal_test(data_quantification_converted$polyP_concentration ~ data_quantification_converted$id_class)
 ptest
 
 show_n <- data_quantification_converted %>% 
   group_by(id_class) %>% mutate(n = n()) %>% 
-  mutate(label = paste0(id_class,'\nN = ',n))
+  mutate(conditions = paste0(id_class,'\nN = ',n))
 
 ##creating boxplot
-box <- ggplot(show_n, aes(x=factor(label), y=results, fill=id_class))+
+box <- ggplot(show_n, aes(x=factor(conditions), y=polyP_concentration, fill=id_class))+
   geom_boxplot()+
   theme_bw()+
   labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "titre") +
@@ -149,11 +149,13 @@ box
 
 
 ```{r building plots accordingly}
-box2 <- ggboxplot(data_quantification_converted, x = "id_class", y = "results",
+box2 <- ggboxplot(data_quantification_converted, x = "id_class", y = "polyP_concentration",
                   color = "id_class")
 box2 + stat_compare_means(method = "kruskal.test")
 
 ```
+
+
 
 ```{r conditions et species}
 data_species <- read.csv("~/GitHub/B2P2_Project/data_quantification_specie.csv")
@@ -164,10 +166,10 @@ data_species$id_class <- if_else(data_species$condition %in% c("C1_R1","C1_R2","
                       "C4")))
 
 data_species_converted <- data_species
-data_species_converted$results <- A_to_concentration(data_species$A)
+data_species_converted$polyP_concentration <- A_to_concentration(data_species$A)
 
 data_species_converted$id_class <- as.factor(data_species_converted$id_class)
-ptest <- data_species_converted %>% dplyr::group_by(species) %>% dplyr::summarise(p.value = kruskal.test(results~id_class)$p.value) 
+ptest <- data_species_converted %>% dplyr::group_by(species) %>% dplyr::summarise(p.value = kruskal.test(polyP_concentration~id_class)$p.value) 
 ##if distrubution normarl, replace "kruskal" by "pairwise_t"
 
 ptest$pvalue2 <- ifelse(ptest$p.value <= 0.10 & ptest$p.value > 0.05, "*",
@@ -180,9 +182,9 @@ ptest <- ptest[,-2]
 
 data_species_converted <- ddply(data_species_converted,.(id_class, species), transform, N=length(id_class))
 
-data_species_converted$label <- paste0(data_species_converted$id_class,"\n","(n=",data_species_converted$N, ")")
+data_species_converted$conditions <- paste0(data_species_converted$id_class,"\n","(n=",data_species_converted$N, ")")
 
-box3 <- ggplot(data_species_converted, aes(x= label, y = results, fill = species))+
+box3 <- ggplot(data_species_converted, aes(x= conditions, y = polyP_concentration, fill = species))+
                  facet_wrap(.~ species, scales = "free_x")+
                  geom_boxplot() + geom_text(data = ptest, aes(x = c(4,4), y = c(0,0), label = pvalue2))
 box3
@@ -191,16 +193,16 @@ box3
 ##Afficher l'histogramme des resultats
 ##x axis
 
-x2 <- seq(min(data_species_converted$results),max(data_species_converted$results), length = 40)
-curve <- dnorm(x2, mean = mean(data_species_converted$results), sd = sd(data_species_converted$results))
+x2 <- seq(min(data_species_converted$polyP_concentration),max(data_species_converted$polyP_concentration), length = 40)
+curve <- dnorm(x2, mean = mean(data_species_converted$polyP_concentration), sd = sd(data_species_converted$polyP_concentration))
 
-hist(data_species_converted$results, prob = TRUE, col = "white",
+hist(data_species_converted$polyP_concentration, prob = TRUE, col = "white",
      ylim = c(0, max(curve)))
 lines(x2, curve, col = 2, lwd = 2)
 
 ##Shapiro test
 
-shapiro_test(data_species_converted$results)
+shapiro_test(data_species_converted$polyP_concentration)
 
 
 ```
