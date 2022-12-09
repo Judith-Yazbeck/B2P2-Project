@@ -162,7 +162,8 @@ data_species_converted <- data_species
 data_species_converted$results <- A_to_concentration(data_species$A)
 
 data_species_converted$id_class <- as.factor(data_species_converted$id_class)
-ptest <- data_species_converted %>% dplyr::group_by(species) %>% dplyr::summarise(p.value = kruskal.test(results~id_class)$p.value)
+ptest <- data_species_converted %>% dplyr::group_by(species) %>% dplyr::summarise(p.value = kruskal.test(results~id_class)$p.value) 
+##if distrubution normarl, replace "kruskal" by "pairwise_t"
 
 ptest$pvalue2 <- ifelse(ptest$p.value <= 0.10 & ptest$p.value > 0.05, "*",
                         ifelse(ptest$p.value <= 0.05 & ptest$p.value > 0.01, "**",
@@ -183,9 +184,19 @@ box3
 
 
 ##Afficher l'histogramme des resultats
+##x axis
 
-hist(data_species_converted$results)
-curve(dnorm())
+x2 <- seq(min(data_species_converted$results),max(data_species_converted$results), length = 40)
+curve <- dnorm(x2, mean = mean(data_species_converted$results), sd = sd(data_species_converted$results))
+
+hist(data_species_converted$results, prob = TRUE, col = "white",
+     ylim = c(0, max(curve)))
+lines(x2, curve, col = 2, lwd = 2)
+
+##Shapiro test
+
+shapiro_test(data_species_converted$results)
+
 
 ```
 
