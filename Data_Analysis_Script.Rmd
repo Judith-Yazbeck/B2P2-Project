@@ -26,6 +26,7 @@ library(tidyverse)
 library(scales)
 library(rstatix)
 library(ggpubr)
+library(questionr)
 
 
 ```
@@ -175,11 +176,19 @@ data_species_converted <- ddply(data_species_converted,.(id_class, species), tra
 
 data_species_converted$label <- paste0(data_species_converted$id_class,"\n","(n=",data_species_converted$N, ")")
 
-box3 <- ggplot(data_species_converted, aes(x= label, y = results, fill = species)+
-                 facet_wrap(.~ species)+
-                 geom_boxplot())
+box3 <- ggplot(data_species_converted, aes(x= label, y = results, fill = species))+
+                 facet_wrap(.~ species, scales = "free_x")+
+                 geom_boxplot() + geom_text(data = ptest, aes(x = c(4,4), y = c(0,0), label = pvalue2))
+box3
+
+
+##Afficher l'histogramme des resultats
+
+hist(data_species_converted$results)
+curve(dnorm())
 
 ```
+
 
 ## Including Plots
 
