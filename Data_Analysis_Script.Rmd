@@ -108,7 +108,12 @@ ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=p
 data_quantification_converted$id_class <- if_else(data_quantification_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
               if_else(data_quantification_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
               if_else(data_quantification_converted$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
-                      "C4")))
+                      if_else(data_quantification_converted$condition %in% c("C4_R1","C4_R2","C4_R3"), "C4",
+                              if_else(data_quantification_converted$condition %in% c("C5b_R1","C5b_R2","C5b_R3"), "C5a",
+                                      if_else(data_quantification_converted$condition %in% c("C6b_R1","C6b_R2","C6b_R3"),"C6b",
+                                              if_else(data_quantification_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b",
+                                                      "C8b"
+                              )))))))
 
 data_quantification_converted <-
 data_quantification_converted %>%
