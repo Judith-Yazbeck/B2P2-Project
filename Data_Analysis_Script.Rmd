@@ -71,7 +71,7 @@ legend("bottomleft", legend =paste("y=",coef(reg1)[2],"x + ",coef(reg1)[1]))
 
 #2) Quantifying - Converting the absorbance data to concentrations using the standard curve
 
-```{r importing quantification data}
+```{r importing quantification data for Candida humicola (CH)}
 
 data_quantification <- read.table("data_quantification_CH.csv", header=TRUE, dec= ".", sep =",")
 data_quantification
@@ -82,6 +82,20 @@ summary(data_quantification)
 
 ```
 
+
+```{r importing quantification data for Saccharomyces cerevisiae (CH)}
+
+data_quantification_SC <- read.table("data_quantification_SC.csv", header=TRUE, dec= ".", sep =",")
+data_quantification_SC
+head(data_quantification_SC)
+str(data_quantification_SC)
+summary(data_quantification_SC)
+
+
+```
+
+
+
 ```{r conversion to concentration - creating a conversion function using the standard curve}
 
 A_to_concentration <- function(x) {
@@ -89,8 +103,13 @@ A_to_concentration <- function(x) {
   return(x)
 }
 
+#Adding the calculated concentrations in the dataframes
+#for CH
 data_quantification_converted <- data_quantification 
-data_quantification_converted$polyP_concentration <- A_to_concentration(data_quantification$A)  
+data_quantification_converted$polyP_concentration <- A_to_concentration(data_quantification$A) 
+#for SC
+data_quantification_SC_converted <- data_quantification_SC
+data_quantification_SC_converted$polyP_concentration <- A_to_concentration(data_quantification_SC$A)
 
 #data_quantification_converted is the data frame with the polyP concentrations converted from the absorbance
 
@@ -104,7 +123,7 @@ data_quantification_converted <- data.frame(A,polyp_concentration)
 ggplot(data=data_quantification_converted)+geom_text(aes(x=x,y=y),size=4,label=paste(round(x, 2), round(y, 2), sep=" "))"
 
 
-```{r calculating means by condition}
+```{r calculating means by condition for CH}
 data_quantification_converted$id_class <- if_else(data_quantification_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
               if_else(data_quantification_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
               if_else(data_quantification_converted$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
@@ -154,6 +173,51 @@ box2 <- ggboxplot(data_quantification_converted, x = "id_class", y = "polyP_conc
 box2 + stat_compare_means(method = "kruskal.test")
 
 ```
+
+
+
+```{r calculating means by condition for SC}
+data_quantification_SC_converted$id_class <- if_else(data_quantification_SC_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
+              if_else(data_quantification_SC_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
+              if_else(data_quantification_SC_converted$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
+                      if_else(data_quantification_SC_converted$condition %in% c("C4_R1","C4_R2","C4_R3"), "C4",
+                              if_else(data_quantification_SC_converted$condition %in% c("C5b_R1","C5b_R2","C5b_R3"), "C5a",
+                                      if_else(data_quantification_SC_converted$condition %in% c("C6b_R1","C6b_R2","C6b_R3"),"C6b",
+                                              if_else(data_quantification_SC_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b",
+                                                      "C8b"
+                              )))))))
+
+data_quantification_SC_converted <-
+data_quantification_SC_converted %>%
+  group_by(id_class) %>%
+  mutate(mean = mean(polyP_concentration))
+
+"aggregate(data_quantification_converted$polyP_concentration, list(data_quantification_converted$id_class), FUN = mean)"
+
+##creating the plots
+
+#ptest:
+
+data_quantification_SC_converted$id_class <- as.factor(data_quantification_SC_converted$id_class)
+ptest <- data_quantification_SC_converted %>%
+  kruskal_test(data_quantification_SC_converted$polyP_concentration ~ data_quantification_SC_converted$id_class)
+ptest
+
+show_n <- data_quantification_SC_converted %>% 
+  group_by(id_class) %>% mutate(n = n()) %>% 
+  mutate(conditions = paste0(id_class,'\nN = ',n))
+
+##creating boxplot
+box_SC <- ggplot(show_n, aes(x=factor(conditions), y=polyP_concentration, fill=id_class))+
+  geom_boxplot()+
+  theme_bw()+
+  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "titre") +
+  stat_compare_means(method = "kruskal.test")
+
+box_SC
+
+```
+
 
 
 
