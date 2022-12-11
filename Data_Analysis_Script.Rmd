@@ -341,7 +341,7 @@ data_species_converted$polyP_concentration <- A_to_concentration(data_species$A)
 
 data_species_converted$id_class <- as.factor(data_species_converted$id_class)
 ptest <- data_species_converted %>% dplyr::group_by(species) %>% dplyr::summarise(p.value = kruskal.test(polyP_concentration~id_class)$p.value) 
-##if distrubution normarl, replace "kruskal" by "pairwise_t"
+##if distribution normal, replace "kruskal" by "pairwise_t"
 
 ptest$pvalue2 <- ifelse(ptest$p.value <= 0.10 & ptest$p.value > 0.05, "*",
                         ifelse(ptest$p.value <= 0.05 & ptest$p.value > 0.01, "**",
