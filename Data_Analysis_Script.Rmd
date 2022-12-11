@@ -82,6 +82,16 @@ summary(data_quantification)
 
 ```
 
+```{r importing quantification data for non-starved Candida humicola (CH)}
+
+data_CH_C4_quantification <- read.table("data_quantification_CH_nostarvation.csv", header=TRUE, dec= ".", sep =",")
+data_quantification
+head(data_CH_C4_quantification)
+str(data_CH_C4_quantification)
+summary(data_CH_C4_quantification)
+
+
+```
 
 ```{r importing quantification data for Saccharomyces cerevisiae (CH)}
 
@@ -104,9 +114,12 @@ A_to_concentration <- function(x) {
 }
 
 #Adding the calculated concentrations in the dataframes
-#for CH
+#for CH - all conditions
 data_quantification_converted <- data_quantification 
 data_quantification_converted$polyP_concentration <- A_to_concentration(data_quantification$A) 
+#for CH - non-starved conditions
+data_quantification_CH_C4_converted <- data_CH_C4_quantification
+data_quantification_CH_C4_converted$polyP_concentration <- A_to_concentration(data_CH_C4_quantification$A) 
 #for SC
 data_quantification_SC_converted <- data_quantification_SC
 data_quantification_SC_converted$polyP_concentration <- A_to_concentration(data_quantification_SC$A)
@@ -157,13 +170,12 @@ show_n <- data_quantification_converted %>%
 box <- ggplot(show_n, aes(x=factor(conditions), y=polyP_concentration, fill=id_class))+
   geom_boxplot()+
   theme_bw()+
-  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "titre") +
+  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "polyP quantification in C.humicola samples") +
   stat_compare_means(method = "kruskal.test")
 
 box
 
 ```
-
 
 
 ```{r building plots accordingly}
@@ -174,6 +186,50 @@ box2 + stat_compare_means(method = "kruskal.test")
 ```
 
 
+```{r calculating means by non-starved condition for CH}
+data_quantification_CH_C4_converted$id_class <- if_else(data_quantification_CH_C4_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
+              if_else(data_quantification_CH_C4_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
+              if_else(data_quantification_CH_C4_converted$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
+                      if_else(data_quantification_CH_C4_converted$condition %in% c("C4_R1","C4_R2","C4_R3"), "C4",
+                              if_else(data_quantification_CH_C4_converted$condition %in% c("C5b_R1","C5b_R2","C5b_R3"), "C5b",
+                                      if_else(data_quantification_CH_C4_converted$condition %in% c("C6b_R1","C6b_R2","C6b_R3"),"C6b",
+                                              if_else(data_quantification_CH_C4_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b", if_else(data_quantification_CH_C4_converted$condition %in% c("C8b_R1","C8b_R2","C8b_R3"), "C8b", if_else(data_quantification_CH_C4_converted$condition %in% c("C5a_R1","C5a_R2","C5a_R3"), "C5a", if_else(data_quantification_CH_C4_converted$condition %in% c("C6a_R1","C6a_R2","C6a_R3"), "C6a", if_else(data_quantification_CH_C4_converted$condition %in% c("C7a_R1","C7a_R2","C7a_R3"), "C7a", "C8a"
+                              )))))))))))
+
+data_quantification_CH_C4_converted <-
+data_quantification_CH_C4_converted %>%
+  group_by(id_class) %>%
+  mutate(mean = mean(polyP_concentration))
+
+"aggregate(data_quantification_converted$polyP_concentration, list(data_quantification_converted$id_class), FUN = mean)"
+
+##creating the plots
+
+#ptest:
+
+data_quantification_CH_C4_converted$id_class <- as.factor(data_quantification_CH_C4_converted$id_class)
+ptest <- data_quantification_CH_C4_converted %>%
+  kruskal_test(data_quantification_CH_C4_converted$polyP_concentration ~ data_quantification_CH_C4_converted$id_class)
+ptest
+
+show_n <- data_quantification_CH_C4_converted %>% 
+  group_by(id_class) %>% mutate(n = n()) %>% 
+  mutate(conditions = paste0(id_class,'\nN = ',n))
+
+##creating boxplot
+box <- ggplot(show_n, aes(x=factor(conditions), y=polyP_concentration, fill=id_class))+
+  geom_boxplot()+
+  theme_bw()+
+  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "polyP quantification in C.humicola in non-starved conditions") +
+  stat_compare_means(method = "kruskal.test")
+
+box
+
+```
+
+
+
+
 
 ```{r calculating means by condition for SC}
 data_quantification_SC_converted$id_class <- if_else(data_quantification_SC_converted$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
@@ -182,9 +238,8 @@ data_quantification_SC_converted$id_class <- if_else(data_quantification_SC_conv
                       if_else(data_quantification_SC_converted$condition %in% c("C4_R1","C4_R2","C4_R3"), "C4",
                               if_else(data_quantification_SC_converted$condition %in% c("C5b_R1","C5b_R2","C5b_R3"), "C5a",
                                       if_else(data_quantification_SC_converted$condition %in% c("C6b_R1","C6b_R2","C6b_R3"),"C6b",
-                                              if_else(data_quantification_SC_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b",
-                                                      "C8b"
-                              )))))))
+                                              if_else(data_quantification_SC_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b", if_else(data_quantification_converted$condition %in% c("C8b_R1","C8b_R2","C8b_R3"), "C8b", if_else(data_quantification_converted$condition %in% c("C5a_R1","C5a_R2","C5a_R3"), "C5a", if_else(data_quantification_converted$condition %in% c("C6a_R1","C6a_R2","C6a_R3"), "C6a", if_else(data_quantification_converted$condition %in% c("C7a_R1","C7a_R2","C7a_R3"), "C7a", "C8a"
+                              )))))))))))
 
 data_quantification_SC_converted <-
 data_quantification_SC_converted %>%
@@ -220,7 +275,7 @@ box_SC
 
 
 
-```{r conditions et species}
+```{r conditions and species}
 data_species <- read.csv("~/GitHub/B2P2_Project/data_quantification_specie.csv")
 
 data_species$id_class <- if_else(data_species$condition %in% c("C1_R1","C1_R2","C1_R3"),"C1",
@@ -271,12 +326,9 @@ shapiro_test(data_species_converted$polyP_concentration)
 ```
 
 
-## Including Plots
 
-You can also embed plots, for example:
+```{r, echo=FALSE}
 
-```{r pressure, echo=FALSE}
-plot(pressure)
 ```
 
 
