@@ -128,11 +128,10 @@ data_quantification_converted$id_class <- if_else(data_quantification_converted$
               if_else(data_quantification_converted$condition %in% c("C2_R1","C2_R2","C2_R3"), "C2",
               if_else(data_quantification_converted$condition %in% c("C3_R1","C3_R2","C3_R3"), "C3",
                       if_else(data_quantification_converted$condition %in% c("C4_R1","C4_R2","C4_R3"), "C4",
-                              if_else(data_quantification_converted$condition %in% c("C5b_R1","C5b_R2","C5b_R3"), "C5a",
+                              if_else(data_quantification_converted$condition %in% c("C5b_R1","C5b_R2","C5b_R3"), "C5b",
                                       if_else(data_quantification_converted$condition %in% c("C6b_R1","C6b_R2","C6b_R3"),"C6b",
-                                              if_else(data_quantification_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b",
-                                                      "C8b"
-                              )))))))
+                                              if_else(data_quantification_converted$condition %in% c("C7b_R1","C7b_R2","C7b_R3"), "C7b", if_else(data_quantification_converted$condition %in% c("C8b_R1","C8b_R2","C8b_R3"), "C8b", if_else(data_quantification_converted$condition %in% c("C5a_R1","C5a_R2","C5a_R3"), "C5a", if_else(data_quantification_converted$condition %in% c("C6a_R1","C6a_R2","C6a_R3"), "C6a", if_else(data_quantification_converted$condition %in% c("C7a_R1","C7a_R2","C7a_R3"), "C7a", "C8a"
+                              )))))))))))
 
 data_quantification_converted <-
 data_quantification_converted %>%
@@ -211,7 +210,7 @@ show_n <- data_quantification_SC_converted %>%
 box_SC <- ggplot(show_n, aes(x=factor(conditions), y=polyP_concentration, fill=id_class))+
   geom_boxplot()+
   theme_bw()+
-  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "titre") +
+  labs(x = "conditions", y ="PolyP concentration", fill = "condition", title = "Polyp quantification in S.cerevisiae samples") +
   stat_compare_means(method = "kruskal.test")
 
 box_SC
