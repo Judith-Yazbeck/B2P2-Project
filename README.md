@@ -21,5 +21,6 @@ However, phosphorus is part of a biogeological cycle, in which life plays a majo
 
 The aim of this study was to test and analyze different growing conditions with the goal to identify key parameters for a sustainable bioproduction of polyphosphates using yeast. For this study, strains from two microorganisms, Saccharomyces cerevisiae, and Vanrija humicola, were used. These two species are not only already used on a large industrial scale, but they also have interesting properties for this process. They are both Generally Recognized As Safe organisms (GRAS) (Christ et al., 2020), easy to provide, and have already been used for experimental polyphosphate synthesis. Our study compared the impact of various conditions on the synthesis and the accumulation of polyphosphates (polyP) in both S. cerevisiae and V. humicola. The efficiency of the process was evaluated by biochemical quantification methods, such as spectroscopy and photometric quantification. 
 
-![S.cerevisiae](https://scopeblog.stanford.edu/wp-content/uploads/2020/04/Scope-Prion-Jarosz-research-Yeast.jpg)
+
+![S.cerevisiae](https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/SC_C5a_banner.jpeg)
 
