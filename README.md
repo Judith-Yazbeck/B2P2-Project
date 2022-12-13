@@ -10,7 +10,7 @@ This article deals with the comparison of the polyphosphate synthesis by two yea
 <img src="https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png" width="100" height="100">
 
 
-<a href="[https://www.bing.com/search?q=phosphate+composition&qs=n&form=QBRE&sp=-1&pq=phosphate+composition&sc=10-21&sk=&cvid=C785BA662F1B4759BA44B70D3A535E95&ghsh=0&ghacc=0&ghpl=](https://i0.wp.com/www.differencebetween.com/wp-content/uploads/2021/09/Polyphosphoric_acid.png)"> Fig. 1  : Chemical representation of a polyphosphate</a>
+<a href="https://i0.wp.com/www.differencebetween.com/wp-content/uploads/2021/09/Polyphosphoric_acid.png"> Fig. 1  : Chemical representation of a polyphosphate</a>
 
 
 ## Introduction 
