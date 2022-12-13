@@ -1,5 +1,5 @@
 # B2P2 Project: Biotechnological conditions for the synthesis of polyphosphate in Saccharomyces cerevisiae and Vanrija humicola 
-Corresponding authors: BERNIER Claire (claire.bernier@supagro.fr);  LAUGEL Louise (louise.laugel@supagro.fr); TURATO Tobia (tobia.turato@supagro.fr); YAZBECK Judith (judith.yazbeck@supagro.fr).
+*Corresponding authors: BERNIER Claire (claire.bernier@supagro.fr);  LAUGEL Louise (louise.laugel@supagro.fr); TURATO Tobia (tobia.turato@supagro.fr); YAZBECK Judith (judith.yazbeck@supagro.fr).
 
 ## Abstract 
 
