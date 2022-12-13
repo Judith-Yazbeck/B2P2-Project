@@ -7,10 +7,10 @@ Phosphorus is an atomic element present in different forms in all living organis
 This article deals with the comparison of the polyphosphate synthesis by two yeasts : Saccharomyces cerevisiae and Vanrija humicola, according to different growing conditions. The goal is to study the effects of cultivation parameters (such as pH, energy source, or phosphate availability) on the accumulation of polyphosphates in two yeasts. The influence of these environmental conditions on the metabolic processes of polyphosphate accumulation in the cells was then discussed.
 
 
-<img src="https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png" width="100" height="100">
+<img src="https://i0.wp.com/www.differencebetween.com/wp-content/uploads/2021/09/Polyphosphoric_acid.png?resize=558%2C372&ssl=1" width="100" height="100">
 
 
-<a href="https://i0.wp.com/www.differencebetween.com/wp-content/uploads/2021/09/Polyphosphoric_acid.png"> Fig. 1  : Chemical representation of a polyphosphate</a>
+<a href="https://i0.wp.com/www.differencebetween.com/wp-content/uploads/2021/09/Polyphosphoric_acid.png?resize=558%2C372&ssl=1"> Fig. 1  : Chemical representation of a polyphosphate</a>
 
 
 ## Introduction 
