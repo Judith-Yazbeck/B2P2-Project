@@ -24,3 +24,26 @@ The aim of this study was to test and analyze different growing conditions with 
 
 ![S.cerevisiae](https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/SC_C5a_banner.jpeg)
 
+## Data frames:
+Our data frames are available on our main branch. You can also click below to view the dataframe of your choice:
+
+<a href="https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/data_curve.csv
+"> -> data_curve.csv: table of the our data for building the polyP quantification standard curve. </a>
+
+<a href="https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/data_quantification_CH.csv
+"> -> data_quantification_CH.csv: table of the measures for Vanjira Humicola, all conditions. </a>
+
+<a href="https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/data_quantification_CH_nostarvation.csv
+"> -> data_quantification_CH_nostarvation.csv: table of the measures for Vanjira Humicola, non-starved conditions. </a>
+
+<a href="https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/data_quantification_CH.csv
+"> -> data_quantification_SC.csv: table of the measures for Saccharomyces cerevisiae, all conditions. </a>
+
+<a href="https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/data_quantification_SC_nostarvation.csv
+"> -> data_quantification_SC_nostarvation.csv: table of the measures for Saccharomyces cerevisiae, non-starved conditions. </a>
+
+## Data Analysis Script:
+Our data was analyzed through R version 4.2.2.
+
+<a href="https://github.com/Judith-Yazbeck/B2P2-Project/blob/main/Data_Analysis_Script.Rmd
+"> -> click here to access the final version of our code. </a>
