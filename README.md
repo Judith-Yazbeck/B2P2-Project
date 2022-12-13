@@ -1,9 +1,10 @@
-# Bitou Pitou 
+# B2P2 Project: Biotechnological conditions for the synthesis of polyphosphate in Saccharomyces cerevisiae and Vanrija humicola 
+Corresponding authors: BERNIER Claire (claire.bernier@supagro.fr);  LAUGEL Louise (louise.laugel@supagro.fr); TURATO Tobia (tobia.turato@supagro.fr); YAZBECK Judith (judith.yazbeck@supagro.fr).
 
 ## Abstract 
 
-Phosphorus is an atomic element present in different forms in all living organisms. Thus phosphore can be used in many different ways according to the type and the application of it. Unfortunately, today's synthesis of polyphosphate is really polluting. However, phosphorus is part of a biogeological cycle in which every organism is able to accumulate it and transform it into polyphosphate. Therefore, it seems interesting and relevant to look at the issue of bio synthesis by using microorganisms. 
-This article deals with the comparison of the polyphosphate synthesis by two yeasts : Saccharomyces cerevisiae and Candida humicola, according to different growing conditions. The goal is to analyze the different steps of the phosphate life in those yeasts, going through accumulation of the medium phosphate, synthesis of polyphosphate and the potential use of it. 
+Phosphorus is an atomic element present in different forms in all living organisms. Phosphorus can be used in many ways according to the type and the application of it. Unfortunately, today's synthesis of polyphosphate is really polluting. As phosphorus is part of a biogeological cycle in which every living organism is able to accumulate and transform it into polyphosphate, it seems relevant to look at the issue of bio synthesis by using microorganisms for a more sustainable supply of phosphate. 
+This article deals with the comparison of the polyphosphate synthesis by two yeasts : Saccharomyces cerevisiae and Vanrija humicola, according to different growing conditions. The goal is to study the effects of cultivation parameters (such as pH, energy source, or phosphate availability) on the accumulation of polyphosphates in two yeasts. The influence of these environmental conditions on the metabolic processes of polyphosphate accumulation in the cells was then discussed.
 
 
 <img src="https://user-images.githubusercontent.com/102815078/196141650-33e1a55e-99ca-4f80-be84-63538da7589d.png" width="100" height="100">
